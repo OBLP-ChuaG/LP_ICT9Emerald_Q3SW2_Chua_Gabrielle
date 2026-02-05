@@ -251,7 +251,7 @@
         const budget = parseFloat(this.value) || 0;
         const discount = budget * 0.20;
         document.getElementById('eligibility').innerHTML = 
-            `You are eligible for: ₱${discount.toFixed(2)} <small>(20% discount)</small>`;
+            `You are eligible for: ₱${discount.toFixed(2)}`;
     });
 
     function toggleStoreDetails() {
