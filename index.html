@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEATWORK 2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #dbc0ff;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        .main-container {
+            background: rgba(0, 0, 20, 0.75);
+            backdrop-filter: blur(4px);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .header-bar {
+            background: #1c0a3f;
+            padding: 10px 20px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .nav-tabs .nav-link {
+            color: white;
+            border: none;
+        }
+        .nav-tabs .nav-link.active {
+            background: #2f083b;
+            color: white;
+            border-radius: 6px;
+        }
+        .search-small {
+            max-width: 250px;
+        }
+        .search-small .form-control {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid #4d565e;
+            color: white;
+        }
+        .search-small .btn {
+            background: #000000;
+            border: none;
+        }
+        .search-container {
+            max-width: 500px;
+            margin: 30px auto;
+        }
+        .input-group .form-control {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid #8a2be2;
+            color: white;
+        }
+        .input-group .btn {
+            background: #8a2be2;
+            border: none;
+        }
+        .panels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .panel {
+            background: rgba(20, 20, 50, 0.6);
+            border: 1px solid #4a148c;
+            border-radius: 12px;
+            padding: 25px;
+            width: 320px;
+            backdrop-filter: blur(6px);
+        }
+        .panel h5 {
+            color: #d7bdea;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #4a148c;
+            padding-bottom: 10px;
+        }
+        .brand-btn {
+            width: 100%;
+            margin: 8px 0;
+            background: #2e1a47;
+            border: 1px solid #7e57c2;
+            color: white;
+        }
+        .brand-btn:hover {
+            background: #512da8;
+        }
+        .eligibility {
+            background: linear-gradient(90deg, #ffeb3b, #fbc02d);
+            color: #1a0033;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-align: center;
+            margin: 25px auto;
+            max-width: 380px;
+            box-shadow: 0 5px 15px rgba(255,235,59,0.5);
+        }
+        .action-buttons {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .action-btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            margin: 0 12px;
+            background: #512da8;
+            border: none;
+            color: white;
+        }
+        .action-btn:hover {
+            background: #d5bdff;
+        }
+        #storeDetails {
+            display: none;
+            background: rgba(30, 20, 60, 0.7);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        .store-detail {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+        .store-item {
+            text-align: center;
+            max-width: 320px;
+        }
+        .store-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 2px solid #673ab7;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #504368;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="content">
+
+        <header>
+        <div class="header-bar">
+            <ul class="nav nav-tabs mb-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Shop</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">Locate</a>
+                </li>
+            </ul>
+            <h2 class="mb-0 text-white">Product Locator</h2>
+            <div class="search-small">
+                <div class="input-group input-group-sm">
+                    <input type="text" class="form-control" placeholder="Search">
+                    <button class="btn btn-primary">Search</button>
+                </div>
+            </div>
+        </div>
+        </header>
+
+        <div class="search-container">
+            <p class="text-center mb-4 fs-5">Want a gaming laptop? Enter your budget and let's find the right one for you!</p>
+            <div class="input-group input-group-lg">
+                <input type="number" id="budget" class="form-control" placeholder="Enter your budget here..." min="0">
+                <button class="btn btn-primary px-4" onclick="findLaptop()">Find</button>
+            </div>
+        </div>
+ <div class="eligibility" id="eligibility">
+            You are eligible for: ₱0.00
+        </div>
+        <div class="panels">
+            <div class="panel">
+                <h5>Recommended Brands</h5>
+                <button class="btn brand-btn">Acer</button>
+                <button class="btn brand-btn">Asus</button>
+                <button class="btn brand-btn">Lenovo</button>
+            </div>
+
+
+           <div class="panel text-center">
+                <h5>Top Stores</h5>
+                <div style="margin: 20px 0;">
+                    <strong>VillMan Computers</strong><br>
+                    <small>Cyberzone, SM City Fairview</small>
+                </div>
+                <div style="margin: 20px 0;">
+                    <strong>Silicon Valley</strong><br>
+                    <small>SM City North EDSA Annex</small>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="action-buttons">
+            <button class="btn action-btn" onclick="findLaptop()">Find Laptop</button>
+            <button class="btn action-btn" onclick="toggleStoreDetails()">Store Location</button>
+        </div>
+
+<div id="storeDetails">
+            <h4 class="text-center mb-4">Store Locations</h4>
+            <div class="store-detail">
+                <div class="store-item">
+                    <img src="https://cdn.shopify.com/s/files/1/0607/4771/0635/files/VillMan_whitered.png?height=628&pad_color=1e2d7d&v=1639545402&width=1200" alt="VillMan Computers">
+                    <h5>VillMan Computers</h5>
+                    <p>Cyberzone, 3rd Floor, SM City Fairview<br>Quirino Highway corner Regalado Hwy, Quezon City</p>
+                </div>
+                <div class="store-item">
+                    <img src="https://cdn.bitrefill.com/content/cn/b_rgb%3AFFFFFF%2Cc_pad%2Ch_600%2Cw_800/v1647289011/silicon-valley-philippines.webp" alt="Silicon Valley">
+                    <h5>Silicon Valley</h5>
+                    <p>SM City North EDSA Annex | Tunnel<br>Bago Bantay, Quezon City, Metro Manila</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="footer">
+    © Gabrielle Chua
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.getElementById('budget').addEventListener('input', function() {
+        const budget = parseFloat(this.value) || 0;
+        const discount = budget * 0.20;
+        document.getElementById('eligibility').innerHTML = 
+            `You are eligible for: ₱${discount.toFixed(2)} <small>(20% discount)</small>`;
+    });
+
+    function toggleStoreDetails() {
+        const el = document.getElementById('storeDetails');
+        el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function findLaptop() {
+        const budget = parseFloat(document.getElementById('budget').value) || 0;
+        if (budget <= 0) {
+            alert("Please enter your budget.");
+            return;
+        }
+        let message = "";
+        if (budget < 30000) message = "Entry-level – Acer Aspire or similar.";
+        else if (budget < 55000) message = "Mid-range – Acer Nitro / Lenovo IdeaPad Gaming.";
+        else if (budget < 85000) message = "Strong – ASUS TUF / Lenovo LOQ.";
+        else message = "Premium – ASUS ROG / Lenovo Legion / Acer Predator.";
+        alert(message);
+    }
+</script>
+
+
+ </body>
+</html>
